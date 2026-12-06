@@ -1,8 +1,11 @@
 // @ts-check
 import { defineConfig } from 'astro/config';
 
-// GitHub Pages (project site): https://jaimegb96.github.io/datamint-landing/
+// En GitHub Actions (GitHub Pages) el sitio vive en /datamint-landing/.
+// En Cloudflare (u otro hosting en la raíz) no se usa base.
+const isGitHubPages = process.env.GITHUB_ACTIONS === 'true';
+
 export default defineConfig({
-  site: 'https://jaimegb96.github.io',
-  base: '/datamint-landing',
+  site: isGitHubPages ? 'https://jaimegb96.github.io' : undefined,
+  base: isGitHubPages ? '/datamint-landing' : '/',
 });
