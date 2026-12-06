@@ -15,7 +15,7 @@ export const contact = {
   phoneHref: 'tel:+523411226634',
   phoneLabel: '341 122 6634',
   email: 'contacto@datamint.com.mx',
-  address: '[TU DIRECCIÓN, CIUDAD]',
+  address: 'Zapotlán el Grande, Jal.',
 };
 
 export const socials = [
