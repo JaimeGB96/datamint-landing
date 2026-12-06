@@ -14,7 +14,7 @@ export const contact = {
   whatsapp: 'https://wa.me/523411226634',
   phoneHref: 'tel:+523411226634',
   phoneLabel: '341 122 6634',
-  email: 'contacto@datamint.mx',
+  email: 'contacto@datamint.com.mx',
   address: '[TU DIRECCIÓN, CIUDAD]',
 };
 
