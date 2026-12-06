@@ -1,0 +1,59 @@
+---
+import { values } from '../data/site';
+---
+
+<section id="nosotros" class="about" data-scroll-section>
+  <div class="container section-pad inner">
+    <div class="copy" data-scroll="head">
+      <span class="eyebrow">Nosotros</span>
+      <h2 class="section-title">Tu aliado en tecnología empresarial</h2>
+      <p>En Datamint unimos tecnología y consultoría para resolver los retos reales de las empresas. Escuchamos cómo opera tu negocio, identificamos dónde se pierde tiempo o información y proponemos la solución que mejor se adapta: un sistema, un desarrollo, el equipo correcto o el soporte que necesitas.</p>
+      <p>Nuestro compromiso es acompañarte desde la implementación hasta el día a día.</p>
+    </div>
+
+    <div class="values">
+      {values.map((v) => (
+        <div class="card value" data-scroll="card">
+          <div class="icon" data-scroll="icon">
+            <svg aria-hidden="true" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" set:html={v.icon} />
+          </div>
+          <div class="value-text">
+            <h3>{v.title}</h3>
+            <p>{v.text}</p>
+          </div>
+        </div>
+      ))}
+    </div>
+  </div>
+</section>
+
+<style>
+  .about { background: var(--bg-soft); }
+  .inner { display: flex; flex-wrap: wrap; gap: 56px; align-items: center; }
+  .copy, .values { flex: 1 1 420px; min-width: 0; display: flex; flex-direction: column; }
+  .copy { gap: 20px; }
+  .copy p { font-size: 17px; line-height: 1.7; color: var(--text-muted); }
+  .values { gap: 16px; }
+
+  .value {
+    display: flex;
+    gap: 18px;
+    align-items: flex-start;
+    padding: 24px;
+    border-radius: 18px;
+  }
+  .icon {
+    flex: none;
+    width: 48px;
+    height: 48px;
+    border-radius: 14px;
+    background: var(--navy);
+    color: var(--green-accent);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+  }
+  .value-text { display: flex; flex-direction: column; gap: 6px; }
+  .value-text h3 { font-family: var(--font-display); font-weight: 700; font-size: 18px; }
+  .value-text p { font-size: 15px; line-height: 1.6; color: var(--text-muted); }
+</style>

@@ -1,0 +1,68 @@
+---
+import { services } from '../data/site';
+---
+
+<section id="servicios" class="services" data-scroll-section>
+  <div class="container section-pad inner">
+    <div class="head" data-scroll="head">
+      <span class="eyebrow">Servicios</span>
+      <h2 class="section-title">Soluciones para cada etapa de tu empresa</h2>
+      <p class="intro">Desde el sistema que administra tu operación diaria hasta el equipo y el soporte que la mantienen en marcha.</p>
+    </div>
+
+    <div class="grid">
+      {services.map((s) => (
+        <article class="card service" data-scroll="card">
+          <div class="icon" data-scroll="icon">
+            <svg aria-hidden="true" width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" set:html={s.icon} />
+          </div>
+          <h3>{s.title}</h3>
+          <p>{s.text}</p>
+          {s.tag && <span class="tag">{s.tag}</span>}
+        </article>
+      ))}
+    </div>
+  </div>
+</section>
+
+<style>
+  .services { background: #FFFFFF; }
+  .inner { display: flex; flex-direction: column; gap: 56px; }
+  .head { display: flex; flex-direction: column; gap: 14px; align-items: center; text-align: center; }
+  .intro { font-size: 17px; line-height: 1.6; color: var(--text-muted); max-width: 620px; }
+
+  .grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+    gap: 24px;
+  }
+  .service {
+    display: flex;
+    flex-direction: column;
+    gap: 16px;
+    padding: 32px 28px;
+    border-radius: 20px;
+  }
+  .icon {
+    width: 56px;
+    height: 56px;
+    border-radius: 16px;
+    background: var(--green-pale);
+    color: var(--green-text);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+  }
+  .service h3 { font-family: var(--font-display); font-weight: 700; font-size: 20px; line-height: 1.3; }
+  .service p { font-size: 15px; line-height: 1.6; color: var(--text-muted); }
+  .tag {
+    margin-top: auto;
+    align-self: flex-start;
+    padding: 4px 10px;
+    border-radius: 8px;
+    background: #F1F4F9;
+    color: var(--navy);
+    font-size: 12px;
+    font-weight: 600;
+  }
+</style>

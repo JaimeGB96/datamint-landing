@@ -1,0 +1,7 @@
+Copia aquí las 2 imágenes de la carpeta assets/ de tu exportación original:
+
+- 817fb303ddb7997d326ff15ac62db3bf.png  (logo)
+- 6f72a7eef29a4719585ce08157e3cfb3.jpg  (foto del hero)
+
+Si les cambias el nombre (p. ej. logo.png y hero.jpg), actualiza las rutas en src/data/site.ts.
+Puedes borrar este archivo después.

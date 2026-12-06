@@ -1,0 +1,83 @@
+---
+import { site, contact, socials } from '../data/site';
+const year = new Date().getFullYear();
+---
+
+<footer class="foot">
+  <div class="container inner">
+    <div class="cols">
+      <div class="col brand-col">
+        <div class="brand">
+          <img src={site.logo} alt="" width="28" height="40" />
+          <span>{site.name}</span>
+        </div>
+        <p>Tecnología y consultoría para empresas que quieren operar mejor.</p>
+      </div>
+
+      <div class="col">
+        <h3>Contacto</h3>
+        <a href={contact.phoneHref}>{contact.phoneLabel}</a>
+        <a href={`mailto:${contact.email}`}>{contact.email}</a>
+        <span>{contact.address}</span>
+      </div>
+
+      <div class="col">
+        <h3>Síguenos</h3>
+        <div class="socials">
+          {socials.map((s) => <a class="social" href={s.href}>{s.label}</a>)}
+        </div>
+      </div>
+    </div>
+
+    <div class="bottom">
+      <span>© {year} {site.name}. Todos los derechos reservados.</span>
+      <a href="#inicio">Volver arriba ↑</a>
+    </div>
+  </div>
+</footer>
+
+<style>
+  .foot { background: var(--navy-deep); color: #A9B8CC; }
+  .inner { padding-top: 64px; padding-bottom: 32px; display: flex; flex-direction: column; gap: 40px; }
+  .cols { display: flex; flex-wrap: wrap; gap: 40px; justify-content: space-between; }
+  .col { flex: 1 1 220px; display: flex; flex-direction: column; gap: 12px; font-size: 15px; }
+  .brand-col { flex: 1 1 260px; gap: 14px; max-width: 340px; }
+  .brand-col p { line-height: 1.6; }
+  .brand { display: flex; align-items: center; gap: 10px; }
+  .brand img { width: 28px; height: 40px; object-fit: contain; }
+  .brand span {
+    font-family: var(--font-display);
+    font-weight: 800;
+    font-size: 22px;
+    color: #FFFFFF;
+    letter-spacing: -0.02em;
+  }
+  h3 { margin: 0 0 4px; font-family: var(--font-display); font-size: 15px; font-weight: 700; color: #FFFFFF; }
+  a { color: #A9B8CC; text-decoration: none; }
+  a:hover { color: #FFFFFF; }
+
+  .socials { display: flex; flex-wrap: wrap; gap: 10px; }
+  .social {
+    display: inline-flex;
+    align-items: center;
+    min-height: 44px;
+    padding: 0 16px;
+    border-radius: 12px;
+    background: var(--navy-soft);
+    color: #FFFFFF;
+    font-size: 14px;
+    font-weight: 500;
+    transition: background-color .2s ease, color .2s ease;
+  }
+  .social:hover { background: var(--green); color: var(--navy-deep); }
+
+  .bottom {
+    border-top: 1px solid #1E3A60;
+    padding-top: 24px;
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    gap: 12px;
+    font-size: 14px;
+  }
+</style>

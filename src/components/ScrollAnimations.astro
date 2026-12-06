@@ -1,0 +1,50 @@
+---
+// Animaciones de entrada al hacer scroll para Servicios y Nosotros (GSAP + ScrollTrigger).
+// Opcional: data-scroll-start="top 90%" cambia dónde arranca la animación de esa sección.
+// Cada sección marcada con data-scroll-section anima, en este orden:
+//   data-scroll="head" → sus hijos (etiqueta, título, párrafos) suben en cascada
+//   data-scroll="card" → tarjetas suben en cascada
+//   data-scroll="icon" → íconos hacen un pequeño "pop"
+// Se reproduce al entrar y se revierte al volver a subir por encima de la sección.
+---
+
+<script>
+  import { gsap } from 'gsap';
+  import { ScrollTrigger } from 'gsap/ScrollTrigger';
+
+  gsap.registerPlugin(ScrollTrigger);
+
+  const mm = gsap.matchMedia();
+
+  mm.add('(prefers-reduced-motion: no-preference)', () => {
+    // Se crean de arriba hacia abajo, como recomienda la skill (orden de refresh)
+    gsap.utils.toArray<HTMLElement>('[data-scroll-section]').forEach((section) => {
+      const headItems = section.querySelectorAll('[data-scroll="head"] > *');
+      const cards = section.querySelectorAll('[data-scroll="card"]');
+      const icons = section.querySelectorAll('[data-scroll="icon"]');
+
+      const tl = gsap.timeline({
+        defaults: { duration: 0.7, ease: 'power3.out' },
+        scrollTrigger: {
+          trigger: section,
+          start: section.dataset.scrollStart || 'top 75%',
+          // entrar: play · salir por abajo: nada · volver: nada · regresar arriba: reverse
+          toggleActions: 'play none none reverse',
+        },
+      });
+
+      tl.from(headItems, { y: 40, autoAlpha: 0, stagger: 0.1 })
+        .from(
+          cards,
+          // clearProps libera el transform al terminar para que el hover de las tarjetas funcione
+          { y: 40, autoAlpha: 0, stagger: 0.12, clearProps: 'transform' },
+          '-=0.35'
+        )
+        .from(
+          icons,
+          { scale: 0.4, autoAlpha: 0, duration: 0.5, ease: 'back.out(2.2)', stagger: 0.12 },
+          '<0.25'
+        );
+    });
+  });
+</script>

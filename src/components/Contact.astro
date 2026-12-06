@@ -1,0 +1,43 @@
+---
+import { contact } from '../data/site';
+---
+
+<section id="contacto" class="contact">
+  <div class="container section-pad">
+    <div class="box reveal">
+      <svg class="rings" aria-hidden="true" viewBox="0 0 200 200"><circle cx="100" cy="100" r="90" fill="none" stroke="#5FE39A" stroke-width="2"></circle><circle cx="100" cy="100" r="60" fill="none" stroke="#5FE39A" stroke-width="2"></circle></svg>
+      <h2 class="section-title title">Hagamos crecer tu negocio</h2>
+      <p class="text">Cuéntanos qué necesitas y te ayudamos a encontrar la solución tecnológica adecuada. Escríbenos, respondemos a la brevedad.</p>
+      <div class="actions">
+        <a class="btn btn-green big wa" href={contact.whatsapp} target="_blank" rel="noopener">
+          <svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 11.5a8.5 8.5 0 01-12.6 7.4L3 21l2.1-5.2A8.5 8.5 0 1121 11.5z"></path><path d="M9 9.5c0 3 2.5 5.5 5.5 5.5"></path></svg>
+          Escríbenos por WhatsApp
+        </a>
+        <a class="btn btn-light big mail" href={`mailto:${contact.email}`}>Enviar un correo</a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<style>
+  .contact { background: #FFFFFF; }
+  .box {
+    background: var(--navy);
+    border-radius: 28px;
+    padding: 72px 32px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    text-align: center;
+    gap: 20px;
+    position: relative;
+    overflow: hidden;
+  }
+  .rings { position: absolute; right: -40px; top: -40px; width: 220px; height: 220px; opacity: 0.12; }
+  .title { font-size: 44px; color: #FFFFFF; }
+  .text { font-size: 18px; line-height: 1.6; color: #C3CFDE; max-width: 560px; }
+  .actions { display: flex; flex-wrap: wrap; gap: 12px; justify-content: center; padding-top: 8px; }
+  .big { min-height: 54px; border-radius: 14px; font-size: 16px; }
+  .wa { gap: 10px; padding: 0 28px; }
+  .mail { padding: 0 24px; }
+</style>
