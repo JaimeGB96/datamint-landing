@@ -6,8 +6,8 @@ export const site = {
   title: 'Datamint — Tecnología que impulsa tu negocio',
   description:
     'Datamint ayuda a las empresas a optimizar sus operaciones mediante tecnología y asesoría.',
-  logo: '/assets/817fb303ddb7997d326ff15ac62db3bf.png',
-  heroImage: '/assets/6f72a7eef29a4719585ce08157e3cfb3.jpg',
+  logo: import.meta.env.BASE_URL + '/assets/817fb303ddb7997d326ff15ac62db3bf.png',
+  heroImage: import.meta.env.BASE_URL + '/assets/6f72a7eef29a4719585ce08157e3cfb3.jpg',
 };
 
 export const contact = {
