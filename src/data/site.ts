@@ -1,13 +1,15 @@
 // Contenido editable del sitio. Cambia aquí textos, contacto y servicios
 // sin tocar los componentes.
 
+const base = import.meta.env.BASE_URL.replace(/\/?$/, '/');
+
 export const site = {
   name: 'Datamint',
   title: 'Datamint — Tecnología que impulsa tu negocio',
   description:
     'Datamint ayuda a las empresas a optimizar sus operaciones mediante tecnología y asesoría.',
-  logo: import.meta.env.BASE_URL + '/assets/817fb303ddb7997d326ff15ac62db3bf.png',
-  heroImage: import.meta.env.BASE_URL + '/assets/6f72a7eef29a4719585ce08157e3cfb3.jpg',
+  logo: base + 'assets/817fb303ddb7997d326ff15ac62db3bf.png',
+  heroImage: base + 'assets/6f72a7eef29a4719585ce08157e3cfb3.jpg',
 };
 
 export const contact = {
