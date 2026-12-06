@@ -1,5 +1,5 @@
 ---
-import { site, navLinks } from '../data/site';
+import { site, navLinks, contact } from '../data/site';
 ---
 
 <header class="nav" data-intro="nav">
@@ -25,7 +25,17 @@ import { site, navLinks } from '../data/site';
       ))}
     </div>
 
-    <a class="btn btn-green cta" href="#contacto" data-intro="nav-item">Solicitar información</a>
+    <a
+      class="btn btn-green cta"
+      href={contact.whatsapp}
+      target="_blank"
+      rel="noopener"
+      aria-label="Solicitar información por WhatsApp"
+      data-intro="nav-item"
+    >
+      <svg aria-hidden="true" class="wa-icon" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 11.5a8.5 8.5 0 01-12.6 7.4L3 21l2.1-5.2A8.5 8.5 0 1121 11.5z"></path><path d="M9 9.5c0 3 2.5 5.5 5.5 5.5"></path></svg>
+      <span class="cta-text">Solicitar información</span>
+    </a>
   </nav>
 </header>
 
@@ -87,9 +97,14 @@ import { site, navLinks } from '../data/site';
     padding: 0 18px;
     border-radius: 10px;
     font-size: 14px;
+    gap: 8px;
   }
+  .wa-icon { display: none; }
 
   @media (max-width: 760px) {
+    .cta { width: 44px; padding: 0; justify-content: center; border-radius: 50%; }
+    .cta-text { display: none; }
+    .wa-icon { display: block; }
     .nav-inner { height: auto; padding-top: 14px; padding-bottom: 10px; }
     .links {
       order: 3;
